@@ -18,6 +18,8 @@
  *   nahnu_analytics_connector_purchase     ( array $event, WC_Order $order )            → the Purchase event for an order (props, revenue).
  *   nahnu_analytics_connector_surecart_purchase ( array $event, $checkout )          → the same for a SureCart checkout; return null to skip it.
  *   nahnu_analytics_connector_surecart_test ( bool $count )                             → count SureCart test-mode purchases too (default false).
+ *   nahnu_analytics_connector_givewp_donation ( array $event, $donation )               → the Donation event for a GiveWP donation; return null to skip it.
+ *   nahnu_analytics_connector_givewp_test  ( bool $count )                               → count GiveWP test-mode donations too (default false).
  * Actions:
  *   nahnu_analytics_connector_event_sent   ( string $name, array $body, bool $accepted )
  *

@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Nahnu Analytics Connector
  * Plugin URI:        https://www.nahnuanalytics.com/docs/nahnu-analytics-connector/
- * Description:       Connects this WordPress site to Nahnu Analytics: adds the cookie-free tracking script (optionally served from this site, past ad blockers), and records shop orders, form sends and 404 pages.
- * Version:           1.0.0
+ * Description:       The client plugin for Nahnu Analytics (https://www.nahnuanalytics.com/): connects this site to the Nahnu Analytics plugin your agency runs. Adds the cookie-free tracking script (optionally served from this site, past ad blockers) and records shop orders, donations, form sends and 404 pages.
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Ja1me4
@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NAHNU_ANALYTICS_CONNECTOR_VERSION', '1.0.0' );
+define( 'NAHNU_ANALYTICS_CONNECTOR_VERSION', '1.0.1' );
 define( 'NAHNU_ANALYTICS_CONNECTOR_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector.php';
@@ -28,6 +28,7 @@ require_once __DIR__ . '/includes/class-nahnu-analytics-connector-brand.php';
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector-commerce.php';
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector-surecart.php';
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector-stores.php';
+require_once __DIR__ . '/includes/class-nahnu-analytics-connector-givewp.php';
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector-forms.php';
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector-grids.php';
 require_once __DIR__ . '/includes/class-nahnu-analytics-connector-events.php';

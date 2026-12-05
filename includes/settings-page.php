@@ -182,6 +182,7 @@ $mark = static function () use ( $brand ): void {
 						$store( 'surecart', __( 'SureCart', 'nahnu-analytics-connector' ), __( 'Purchases with their total (recorded from this server when SureCart confirms the checkout; test-mode purchases are left out), add to cart and checkout started.', 'nahnu-analytics-connector' ) );
 						$store( 'fluentcart', __( 'FluentCart', 'nahnu-analytics-connector' ), __( 'Paid orders with their total (subscription renewals and test-mode orders are left out), add to cart and checkout started.', 'nahnu-analytics-connector' ) );
 						$store( 'edd', __( 'Easy Digital Downloads', 'nahnu-analytics-connector' ), __( 'Completed orders with their total (test-mode orders are left out), add to cart and checkout started.', 'nahnu-analytics-connector' ) );
+						$store( 'givewp', __( 'GiveWP', 'nahnu-analytics-connector' ), __( 'Completed donations as "Donation", with the amount as revenue and the form\'s name (recurring renewals and test-mode donations are left out; no donor details are sent).', 'nahnu-analytics-connector' ) );
 						$forms = Nahnu_Analytics_Connector_Forms::installed();
 						$switch(
 							'forms',

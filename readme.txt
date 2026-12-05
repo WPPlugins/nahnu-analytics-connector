@@ -4,13 +4,15 @@ Tags: analytics, statistics, cookieless, privacy, woocommerce
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connects your site to Nahnu Analytics: cookie-free visitor stats, shop sales, form sends and 404s, sent from your own domain past ad blockers.
+Client plugin for Nahnu Analytics: connects this site to your agency's cookie-free stats for visits, sales, donations, forms and 404s.
 
 == Description ==
+
+**This is the client plugin for [Nahnu Analytics](https://www.nahnuanalytics.com/).** It is not a stats tool on its own: it connects this website to the Nahnu Analytics plugin, which your agency (or you) runs on its own WordPress, where the dashboards, reports, goals and client portal live. Without a Nahnu Analytics account and its connection code, this plugin only offers IndexNow. Learn more and get Nahnu Analytics at [nahnuanalytics.com](https://www.nahnuanalytics.com/).
 
 Nahnu Analytics Connector links this WordPress site to Nahnu Analytics, the cookie-free web analytics that agencies run for their clients (on the agency's own Cloudflare account). Your agency gives you a connection code; paste it under Settings › Site stats and the site starts counting visits. Your agency sees the stats in its Nahnu Analytics dashboard, and can show them to you in WordPress or in its client portal.
 
@@ -22,6 +24,7 @@ Some personal data can still be sent, depending on how the site is set up:
 
 * Your site's own code can call `identify()` to name signed-in people in the stats.
 * Shop orders are sent with their total, items, payment method and coupon (not the buyer's name, email or address).
+* GiveWP donations are sent with their amount, the form's name and whether they are recurring (not the donor's name, email or address).
 * Feature flags (when your agency turns them on) keep a random id in the browser's local storage, so a visitor keeps the same version. Session recordings (when your agency turns them on) keep a random id for the visit in the browser's session storage.
 
 Mention the stats in your privacy policy. By default the tracking script waits for your consent tool like any other script; see the FAQ.
@@ -33,6 +36,7 @@ Mention the stats in your privacy policy. By default the tracking script waits f
 * Adds the tracking script to every page (not for previews or feeds), with WordPress's own script functions. You choose which signed-in roles are counted; visitors who are not signed in always are.
 * Optional "Serve from this site": the tracking script included in this plugin is served from this site's own address, and visits are sent to this site, which passes them on to your agency. Ad blockers see only this site, so far fewer visits are missed. The visitor's IP address (and country, behind Cloudflare) is passed on in a signed header, used only to count unique visitors and never stored. Nothing is downloaded and no file is written: the script ships with the plugin.
 * Shops: WooCommerce, SureCart, FluentCart and Easy Digital Downloads. Each order is recorded once, from this server when it is paid or placed, with its total as revenue (items, payment method and coupon as properties), plus "Added to cart" and "Checkout started". So the block checkout, payments confirmed later (PayPal, bank transfer) and buyers with ad blockers all count; test-mode orders and renewals are left out. WooCommerce orders paid in another currency through a multi-currency plugin (WC Currency Switch, CURCY / WooCommerce Multi Currency, FOX / WOOCS, Aelia Currency Switcher) are counted in the store's own currency at the rate saved on the order, with what the buyer paid kept as the paid_currency and paid_amount properties.
+* Donations: GiveWP. Each completed donation is recorded once as "Donation", with its amount as revenue and the form's name and whether it is recurring as properties. It is sent from this server when GiveWP completes it, or from the donor's browser on the donation confirmation (payments confirmed later); test-mode donations and recurring renewals are left out.
 * Forms: records each successful send once, named after its form, from Contact Form 7, WPForms, Gravity Forms, Elementor, Fluent Forms, Formidable Forms, Ninja Forms, Forminator, MetForm and SureForms. The settings list the form plugins found on this site.
 * Video players: plays and watched-to-the-end for Fluent Player, Presto Player, Nahnu Video for Bunny Stream, BricksExtras and the site's own video and audio, with the title, where it plays from and the page.
 * WP Grid Builder: how visitors filter, search and sort your grids: "Filter used" (the filter and what was picked), "Grid search", "Grid sorted", "Filters cleared" and "Grid: no results" (the filters that found nothing).
@@ -57,7 +61,7 @@ Everything else is plain PHP, CSS and JavaScript.
 * PHP: `nahnu_analytics_track( 'Lead won', array( 'props' => array( 'plan' => 'pro' ), 'revenue' => array( 'amount' => 490, 'currency' => 'USD' ) ) )` records an event for the current visitor; pass `ip` and `user_agent` from a webhook or cron. `do_action( 'nahnu_analytics_track', … )` does the same without checking the plugin is active.
 * Browser: `window.NahnuAnalytics.track( 'Name', { props: {…}, revenue: { amount, currency } } )`, `window.NahnuAnalytics.view( url )`, or `document.dispatchEvent( new CustomEvent( 'nahnu:track', { detail: { name, props, revenue } } ) )`. Markup: `data-k-event="Name"` with `data-k-p-<prop>="value"`.
 * SureCart: records each purchase once when SureCart confirms the checkout, with its total as revenue (items and coupon as properties), plus "Added to cart" and "Checkout started" from SureCart's own cart and checkout. Test-mode purchases are left out. Together with WooCommerce's, these events make the shop goals and the "Shop checkout" funnel set themselves up.
-* Filters: `nahnu_analytics_connector_event` (change or drop an event), `nahnu_analytics_connector_inline_js` (add your own form plugin's success event), `nahnu_analytics_connector_skip` (leave a request out), `nahnu_analytics_connector_purchase` (the WooCommerce Purchase event), `nahnu_analytics_connector_store_currency` (an order's revenue in the store's currency, for another multi-currency plugin), `nahnu_analytics_connector_surecart_purchase` and `nahnu_analytics_connector_surecart_test` (SureCart), `nahnu_analytics_connector_is_proxy`, `nahnu_analytics_connector_upstream`. Action: `nahnu_analytics_connector_event_sent`.
+* Filters: `nahnu_analytics_connector_event` (change or drop an event), `nahnu_analytics_connector_inline_js` (add your own form plugin's success event), `nahnu_analytics_connector_skip` (leave a request out), `nahnu_analytics_connector_purchase` (the WooCommerce Purchase event), `nahnu_analytics_connector_store_currency` (an order's revenue in the store's currency, for another multi-currency plugin), `nahnu_analytics_connector_surecart_purchase` and `nahnu_analytics_connector_surecart_test` (SureCart), `nahnu_analytics_connector_givewp_donation` and `nahnu_analytics_connector_givewp_test` (GiveWP), `nahnu_analytics_connector_is_proxy`, `nahnu_analytics_connector_upstream`. Action: `nahnu_analytics_connector_event_sent`.
 * Filter `nahnu_analytics_connector_history_jetpack` gives Jetpack Stats' answers instead of asking WordPress.com (for tests, or a site whose stats are kept elsewhere).
 * Filter `nahnu_analytics_connector_stats_cap` chooses who sees the Stats item; `nahnu_analytics_connector_trust_proxy` whether forwarding headers are believed.
 * Goals, funnels and journeys are managed by the agency (in the app or through its REST API).
@@ -123,10 +127,16 @@ Terms of use: https://www.nahnuanalytics.com/terms-of-use/ — Privacy policy: h
 
 == Changelog ==
 
+= 1.0.1 =
+* New: GiveWP donations are recorded as "Donation", with the amount as revenue and the form's name, once per donation. Turn it on or off under Settings › Site stats › What to count.
+
 = 1.0.0 =
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds GiveWP donations.
 
 = 1.0.0 =
 First public release.

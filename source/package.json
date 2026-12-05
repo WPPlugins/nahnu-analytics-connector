@@ -1,7 +1,7 @@
 {
   "name": "nahnu-analytics",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Nahnu Analytics WordPress plugin: admin app, website script and Cloudflare Worker sources.",
   "workspaces": [

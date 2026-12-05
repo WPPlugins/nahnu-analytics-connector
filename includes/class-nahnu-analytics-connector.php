@@ -41,6 +41,8 @@ final class Nahnu_Analytics_Connector {
 		$this->commerce->boot();
 		( new Nahnu_Analytics_Connector_SureCart() )->boot();
 		( new Nahnu_Analytics_Connector_Stores() )->boot();
+		$this->givewp = new Nahnu_Analytics_Connector_GiveWP();
+		$this->givewp->boot();
 		$this->forms = new Nahnu_Analytics_Connector_Forms();
 		$this->forms->boot();
 		( new Nahnu_Analytics_Connector_Events() )->boot();
@@ -54,6 +56,8 @@ final class Nahnu_Analytics_Connector {
 	}
 
 	private ?Nahnu_Analytics_Connector_Commerce $commerce = null;
+
+	private ?Nahnu_Analytics_Connector_GiveWP $givewp = null;
 
 	// ---- Settings --------------------------------------------------------------------------
 
@@ -76,6 +80,8 @@ final class Nahnu_Analytics_Connector {
 			'surecart' => (bool) ( $s['surecart'] ?? true ),
 			'fluentcart' => (bool) ( $s['fluentcart'] ?? true ),
 			'edd'      => (bool) ( $s['edd'] ?? true ),
+			// GiveWP: completed donations with their amount.
+			'givewp'   => (bool) ( $s['givewp'] ?? true ),
 			'forms'    => (bool) ( $s['forms'] ?? true ),
 			// WP Grid Builder: filters, searches and sorts in its grids.
 			'wpgb'     => (bool) ( $s['wpgb'] ?? true ),
@@ -102,7 +108,7 @@ final class Nahnu_Analytics_Connector {
 	 * The stores this connector can count, and whether each is installed and active on this site.
 	 * Each store's events run only when it is.
 	 *
-	 * @return array{woo: bool, surecart: bool, fluentcart: bool, edd: bool}
+	 * @return array{woo: bool, surecart: bool, fluentcart: bool, edd: bool, givewp: bool}
 	 */
 	public static function stores(): array {
 		return array(
@@ -110,6 +116,7 @@ final class Nahnu_Analytics_Connector {
 			'surecart'   => defined( 'SURECART_PLUGIN_FILE' ),
 			'fluentcart' => Nahnu_Analytics_Connector_Stores::fluent_installed(),
 			'edd'        => Nahnu_Analytics_Connector_Stores::edd_installed(),
+			'givewp'     => Nahnu_Analytics_Connector_GiveWP::installed(),
 		);
 	}
 
@@ -282,7 +289,7 @@ final class Nahnu_Analytics_Connector {
 			$track           = array_map( 'strval', (array) ( $input['track'] ?? array() ) );
 			$next['exclude'] = array_values( array_diff( $roles, $track ) );
 			$have = self::stores();
-			foreach ( array( 'woo', 'surecart', 'fluentcart', 'edd', 'forms', 'wpgb', 'media', 'notfound', 'local', 'proxy', 'trust', 'stats', 'indexnow' ) as $flag ) {
+			foreach ( array( 'woo', 'surecart', 'fluentcart', 'edd', 'givewp', 'forms', 'wpgb', 'media', 'notfound', 'local', 'proxy', 'trust', 'stats', 'indexnow' ) as $flag ) {
 				// A store that is not installed cannot be switched here: it keeps its setting for when it is.
 				if ( ( isset( $have[ $flag ] ) && ! $have[ $flag ] ) || ( 'wpgb' === $flag && ! Nahnu_Analytics_Connector_Grids::installed() ) ) {
 					continue;
@@ -610,6 +617,9 @@ final class Nahnu_Analytics_Connector {
 			$lines = array_merge( $lines, Nahnu_Analytics_Connector_SureCart::browser_lines() );
 		}
 		$lines = array_merge( $lines, Nahnu_Analytics_Connector_Stores::browser_lines() );
+		if ( $this->givewp ) {
+			$lines = array_merge( $lines, $this->givewp->browser_lines() );
+		}
 		/**
 		 * Filters the JS statements printed in the footer. Each runs inside a function where `d` is the
 		 * document and `f(name, options)` records an event; so a form plugin of your own can be added:
