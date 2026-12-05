@@ -1,0 +1,15 @@
+{
+  "name": "@nahnu-analytics/site-script",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@rrweb/record": "2.1.7",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

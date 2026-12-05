@@ -1,0 +1,22 @@
+{
+  "name": "nahnu-analytics",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Nahnu Analytics WordPress plugin: admin app, website script and Cloudflare Worker sources.",
+  "workspaces": [
+    "apps/admin",
+    "apps/portal",
+    "site-script",
+    "workers/edge",
+    "packages/sdk"
+  ],
+  "scripts": {
+    "build": "npm run build -w site-script && npm run build:view -w apps/portal && npm run build -w workers/edge && npm run build -w apps/admin && npm run build -w apps/portal",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && php tests/php/run.php && php tests/php/mcp.php && php tests/php/connector.php && php tests/php/commerce.php && php tests/php/surecart.php && php tests/php/stores.php && php tests/php/platform.php && php tests/php/currency.php && php tests/php/indexnow.php && php tests/php/llms.php && php tests/php/audit.php && php tests/php/heatmap.php && php tests/php/siteicons.php && php tests/php/region.php && php tests/php/layout.php && php tests/php/health.php",
+    "package": "npm run build && bash tools/package.sh",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "adblock": "node tools/adblock-check.mjs"
+  }
+}

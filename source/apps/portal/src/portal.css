@@ -1,0 +1,1087 @@
+/* Client portal. Builds on the admin styles; the agency's accent colour comes from --na-brand. */
+
+:root {
+  --na-accent: var(--na-brand, #0f766e);
+  --na-accent-ink: color-mix(in srgb, var(--na-brand, #0f766e) 82%, #000);
+  --na-accent-soft: color-mix(in srgb, var(--na-brand, #0f766e) 12%, #fff);
+  --na-on-accent: var(--na-brand-on, #fff);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-na-theme='light']) {
+    --na-accent-ink: color-mix(in srgb, var(--na-brand, #0f766e) 55%, #fff);
+    --na-accent-soft: color-mix(in srgb, var(--na-brand, #0f766e) 22%, #121a25);
+    --na-on-accent: var(--na-brand-on, #fff);
+  }
+}
+:root[data-na-theme='dark'] {
+  --na-accent-ink: color-mix(in srgb, var(--na-brand, #0f766e) 55%, #fff);
+  --na-accent-soft: color-mix(in srgb, var(--na-brand, #0f766e) 22%, #121a25);
+  --na-on-accent: var(--na-brand-on, #fff);
+}
+
+.np-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--na-border);
+  border-radius: 10px;
+  background: var(--na-surface);
+  color: var(--na-ink);
+  cursor: pointer;
+}
+.np-theme:focus-visible {
+  outline: 2px solid var(--na-accent);
+  outline-offset: 2px;
+}
+
+.np-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--na-ink);
+}
+.np-logo {
+  height: 30px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+}
+.np-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--na-accent);
+}
+
+.np-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.np-preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  background: var(--na-warn-soft);
+  color: var(--na-warn-ink);
+  font-size: 13px;
+}
+.np-preview-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.np-top {
+  background: var(--na-surface);
+  border-bottom: 1px solid var(--na-border);
+}
+.np-top-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.np-home {
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.np-nav {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 4px;
+  align-self: stretch;
+}
+.np-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 12px;
+  color: var(--na-muted) !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+.np-nav-link.is-on {
+  color: var(--na-ink) !important;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--na-accent);
+}
+.np-client {
+  font-size: 13px;
+  color: var(--na-muted);
+}
+.np-avatar {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  overflow: hidden;
+  background: var(--na-accent);
+  color: var(--na-on-accent);
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.np-main {
+  flex: 1 1 auto;
+  padding: 32px 24px 48px;
+}
+.np-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.np-container > .na-screen {
+  gap: 20px;
+}
+.np-foot {
+  border-top: 1px solid var(--na-border);
+  background: var(--na-surface);
+}
+.np-foot-inner {
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--na-muted);
+}
+.np-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--na-accent-ink);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.np-center {
+  align-self: center;
+  text-align: center;
+}
+.np-small {
+  font-size: 13px;
+}
+
+/* Sign-in pages */
+.np-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: var(--na-bg);
+}
+.np-auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  gap: 18px;
+}
+.np-auth-card h1 {
+  font-size: 26px !important;
+}
+.np-auth-card p {
+  margin-top: 6px !important;
+}
+.np-wide {
+  max-width: none !important;
+  width: 100%;
+}
+.np-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.np-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--na-muted);
+  font-size: 12px;
+}
+.np-or::before,
+.np-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--na-border);
+}
+
+/* Overview */
+.np-card-title {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--na-border);
+}
+.np-card-title h2 {
+  margin: 0 !important;
+}
+/* "Your websites" with its search box on the right. */
+.np-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.np-site-search {
+  flex: 0 1 300px;
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .np-site-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+.np-pad {
+  padding: 18px 20px;
+}
+.np-sites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.np-sites li + li {
+  border-top: 1px solid var(--na-rule);
+}
+.np-site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  color: var(--na-ink) !important;
+  text-decoration: none;
+}
+.np-site:hover {
+  background: var(--na-bg);
+}
+.np-site-name {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.np-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--na-field);
+}
+.np-dot.is-on {
+  background: var(--na-good);
+}
+.np-site-num {
+  flex: 0 0 130px;
+  display: flex;
+  flex-direction: column;
+}
+.np-site-num strong {
+  font-size: 20px;
+}
+.np-site-spark {
+  flex: 1 1 140px;
+  max-width: 220px;
+}
+
+/* Team */
+.np-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.np-people li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--na-rule);
+}
+.np-person-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--na-accent-soft);
+  color: var(--na-accent-ink);
+  font-weight: 600;
+}
+.np-person-name {
+  font-weight: 600;
+}
+.np-role {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--na-field);
+  border-radius: 8px;
+  background: var(--na-surface);
+  color: var(--na-ink);
+  font: inherit;
+}
+
+@media (max-width: 640px) {
+  .np-main {
+    padding: 20px 16px 40px;
+  }
+  .np-client {
+    display: none;
+  }
+  .np-nav-link {
+    min-height: 52px;
+  }
+}
+
+/* Plan & billing */
+.np-plan-now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  justify-content: space-between;
+}
+.np-plan-now > .na-stack {
+  flex: 1 1 300px;
+}
+.np-plan-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.np-plan-name h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.np-plan-now strong {
+  font-size: 20px;
+}
+.np-plan-now p {
+  margin: 0;
+}
+.np-plan-usage {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.na-plan.is-current {
+  border-color: var(--na-brand, var(--na-accent));
+  box-shadow: 0 0 0 1px var(--na-brand, var(--na-accent));
+}
+.na-plan h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.np-invoice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.np-back {
+  font-weight: 600;
+}
+
+/* Card payments */
+.np-card-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.np-card-row p {
+  margin: 0;
+}
+.np-card-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--na-ink);
+  color: var(--na-surface);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.np-card-element {
+  min-height: 60px;
+}
+.np-cardform p {
+  margin: 0;
+}
+.np-pay {
+  border-color: var(--na-brand, var(--na-accent));
+}
+.np-pay h2 {
+  margin: 0;
+}
+.np-pay-link {
+  margin-left: 10px;
+  font-weight: 600;
+}
+
+/* Nahnu Login Shield: CAPTCHA widget and the two-step sign-in card. */
+.np-shield:empty {
+  display: none;
+}
+.np-shield {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+}
+.np-2fa-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+}
+
+/* Site actions above the dashboard (Installation for client admins) */
+.np-site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: -8px;
+}
+.np-site-actions:empty {
+  display: none;
+}
+.np-crumb {
+  margin: 0;
+}
+
+.np-avatar-face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.np-avatar-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The embeddable stats card (/share/<token>/widget). */
+.np-widget-page,
+.np-widget-page body {
+  background: transparent;
+}
+.np-widget {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100vh;
+  padding: 14px 16px;
+  border: 1px solid var(--na-border);
+  border-radius: 12px;
+  background: var(--na-surface);
+  color: var(--na-ink);
+  font-family: var(--na-font);
+}
+.np-widget-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.np-widget-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.np-widget-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--na-muted);
+  white-space: nowrap;
+}
+.np-widget-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.np-widget-num {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.np-widget-label {
+  font-size: 12px;
+  color: var(--na-muted);
+}
+.np-widget-chg.is-up {
+  color: var(--na-good);
+}
+.np-widget-chg.is-down {
+  color: var(--na-bad);
+}
+.np-widget-spark {
+  flex: 0 1 140px;
+  min-width: 80px;
+}
+.np-widget-link {
+  font-size: 12px;
+  color: var(--na-muted) !important;
+}
+.np-widget-note {
+  margin: auto;
+  font-size: 13px;
+  color: var(--na-muted);
+}
+
+/* The shared dashboard inside the client's WordPress. */
+.np-share-wp {
+  padding-top: 20px;
+}
+
+/* Phones: an off-canvas menu, as in wp-admin. */
+.np-menu-btn,
+.np-menu,
+.np-menu-backdrop {
+  display: none;
+}
+@media (max-width: 760px) {
+  .np-top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .np-top-inner {
+    flex-wrap: nowrap;
+    min-height: 60px;
+    padding: 0 16px;
+  }
+  .np-home {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .np-home .np-brand > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .np-top-inner > .np-nav,
+  .np-top-inner > .np-client,
+  .np-top-inner > .np-theme,
+  .np-top-inner > .np-user {
+    display: none;
+  }
+  .np-menu-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--na-border);
+    border-radius: 10px;
+    background: var(--na-surface);
+    color: var(--na-ink);
+    cursor: pointer;
+  }
+  .np-menu {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100001;
+    display: flex;
+    flex-direction: column;
+    width: min(300px, 86vw);
+    background: var(--na-surface);
+    border-right: 1px solid var(--na-border);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.2);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .np-menu.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.22s ease;
+  }
+  .np-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px 10px 16px;
+    border-bottom: 1px solid var(--na-border);
+    min-height: 60px;
+  }
+  .np-menu-client {
+    padding: 14px 16px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--na-muted);
+  }
+  .np-menu-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+  }
+  .np-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--na-ink) !important;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .np-menu-link.is-on {
+    background: var(--na-accent-soft);
+    color: var(--na-accent-ink) !important;
+    font-weight: 600;
+  }
+  .np-menu-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-top: 1px solid var(--na-border);
+  }
+  .np-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .np-menu-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .np-menu-user .np-avatar-face {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--na-accent);
+    color: var(--na-on-accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .np-menu-user span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .np-menu-user small {
+    color: var(--na-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .np-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 0.4);
+    cursor: pointer;
+  }
+  .np-menu-open,
+  .np-menu-open body {
+    overflow: hidden;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .np-menu,
+  .np-menu.is-open {
+    transition: none;
+  }
+}
+
+/* Sign-up */
+.np-signup {
+  align-items: flex-start;
+}
+.np-signup-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  gap: 18px;
+}
+.np-signup-card h1 {
+  font-size: 26px !important;
+}
+.np-su-plans {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.np-su-plans-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.np-su-plans legend {
+  float: left;
+  padding: 0;
+  font-weight: 600;
+}
+.np-su-plan-list {
+  display: grid;
+  gap: 10px;
+}
+.np-su-plan {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 14px 44px;
+  border: 1px solid var(--na-border);
+  border-radius: 12px;
+  background: var(--na-surface);
+  cursor: pointer;
+}
+.np-su-plan input {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--na-accent);
+}
+.np-su-plan.is-on {
+  border-color: var(--na-accent);
+  box-shadow: 0 0 0 1px var(--na-accent);
+}
+.np-su-plan-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.np-su-price {
+  font-size: 20px;
+  font-weight: 700;
+}
+.np-su-price .na-muted {
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 480px) {
+  .np-signup-card {
+    padding: 22px 18px;
+  }
+}
+
+/* The person's menu, from their picture in the header. */
+.np-user {
+  position: relative;
+}
+.np-user-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  min-width: 240px;
+  padding: 6px;
+  border: 1px solid var(--na-border);
+  border-radius: 12px;
+  background: var(--na-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  display: flex;
+  flex-direction: column;
+}
+.np-user-who {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--na-border);
+  margin-bottom: 4px;
+  min-width: 0;
+}
+.np-user-who small {
+  color: var(--na-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-user-item {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--na-ink) !important;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.np-user-item:hover,
+.np-user-item:focus-visible {
+  background: var(--na-surface-2);
+}
+
+/* The dashboard in the client's WordPress (view.tsx): theme switch and new-tab link above it. */
+.np-view-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+}
+.np-view-gap {
+  flex: 1;
+}
+.np-view-open {
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+.np-view-open:hover {
+  text-decoration: underline;
+}
+
+/* Light or dark, at the corner of the sign-in, sign-up and pricing pages */
+.np-auth {
+  position: relative;
+}
+.np-theme-corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* A free trial */
+.np-trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Pricing */
+.np-pricing {
+  align-items: flex-start;
+}
+.np-pricing-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+  padding-top: 24px;
+}
+.np-pricing-head {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+.np-pricing-head h1 {
+  font-size: 32px;
+  margin: 8px 0 0;
+}
+.np-pricing-head p {
+  max-width: 560px;
+  margin: 0;
+}
+.np-cycle {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--na-border);
+  border-radius: 999px;
+  background: var(--na-surface);
+  margin-top: 6px;
+}
+.np-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--na-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.np-cycle-btn.is-on {
+  background: var(--na-accent);
+  color: #fff;
+}
+.np-cycle-save {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+}
+.np-cycle-btn.is-on .np-cycle-save {
+  background: #fef3c7;
+  color: #78350f;
+}
+.np-price-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
+}
+.np-price-grid-1 {
+  max-width: 420px;
+  margin: 0 auto;
+  width: 100%;
+}
+.np-price-grid-2 {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+.np-price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 24px;
+  border: 1px solid var(--na-border);
+  border-radius: 16px;
+  background: var(--na-surface);
+}
+.np-price-card.is-star {
+  border-color: var(--na-accent);
+  box-shadow: 0 0 0 1px var(--na-accent), 0 20px 50px -30px var(--na-accent);
+}
+.np-price-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.np-price-top h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.np-price-amount strong {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.np-price-amount .na-muted {
+  font-size: 15px;
+}
+.np-price-desc {
+  margin: 0;
+  min-height: 2.8em;
+}
+.np-price-cta {
+  min-height: 46px;
+  font-size: 15px;
+}
+.np-price-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.np-price-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.np-price-list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--na-accent);
+}
+.np-su-chosen {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--na-accent);
+  border-radius: 12px;
+  background: var(--na-surface);
+}
+.np-su-chosen .na-stack {
+  gap: 6px;
+  align-items: flex-end;
+  text-align: right;
+}
+.np-badge-soft {
+  background: var(--na-accent-soft);
+  color: var(--na-accent-ink);
+}
+@media (max-width: 640px) {
+  .np-pricing-head h1 {
+    font-size: 26px;
+  }
+  .np-su-chosen {
+    flex-direction: column;
+  }
+  .np-su-chosen .na-stack {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* Add a website (plans that let clients add their own). */
+.np-add-site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+.np-add-site + .np-site-search {
+  flex-basis: 100%;
+}
+
+.np-plan-actions {
+  margin-top: 4px;
+}
